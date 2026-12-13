@@ -1,0 +1,616 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-editorial), ui-serif, Georgia, serif;
+
+  --color-canvas: #f4f4f4;
+  --color-ink: #0a0a0a;
+  --color-accent: #f0542d;
+  --color-ghost: #dcdcdc;
+  --color-panel: #1c1d21;
+  --color-line: #e6e6e6;
+
+  /* ── Responsive tiers (single source of truth) ───────────────────────
+     Mobile   320 – 575   → base styles (no prefix), `max-tablet:` for mobile-only
+     Tablet   576 – 768   → `tablet:`
+     Laptop   769 – 1439  → `laptop:`
+     Desktop  1440+       → desktop tokens / scale steps (same layout at 1440, 1920, 2560…)
+     The default Tailwind breakpoints (sm/md/lg/xl/2xl) are removed on purpose so
+     there is only one set of edges and no overlapping media queries.
+     Every min-width tier has a matching max-width partner at (edge - 1px) so the
+     switch happens at exactly 575/576, 768/769 and 1439/1440. */
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 576px;
+  --breakpoint-laptop: 769px;
+  --breakpoint-desktop: 1440px;
+}
+
+/* ── Type scale ────────────────────────────────────────────────────────
+   Values per tier: Mobile (≤575) · Tablet (576–768) · Laptop (769–1439) ·
+   Desktop (1440+; 1920 / 2560 are scale-up steps of the same desktop layout)
+   (size / line-height / letter-spacing).
+   Use the classes below (t-h1 … t-cta). Edit the variables here to retune. */
+:root {
+  --t-h1-size: 32px;
+  --t-h1-lh: 36.5px;
+  --t-h2-size: 28px;
+  --t-h2-lh: 33.6px;
+  --t-h3-size: 24px;
+  --t-h3-lh: 28.8px;
+  --t-lg-size: 18px;
+  --t-lg-lh: 25.2px;
+  --t-md-size: 16px;
+  --t-md-lh: 22.4px;
+  --t-sm-size: 16px;
+  --t-sm-lh: 22.4px;
+  --t-xs-size: 12px;
+  --t-xs-lh: 18px;
+  --t-cta-size: 16px;
+  --t-cta-lh: 19.2px;
+  --t-h1-ls: -0.02em;
+  --t-h2-ls: -0.02em;
+  --t-h3-ls: -0.015em;
+  --t-lg-ls: 0em;
+  --t-md-ls: 0em;
+  --t-sm-ls: 0em;
+  --t-xs-ls: 0em;
+  --t-cta-ls: 0em;
+}
+@media (min-width: 576px) {
+  :root {
+    --t-h1-size: 40px;
+    --t-h1-lh: 44.8px;
+    --t-h2-size: 36px;
+    --t-h2-lh: 41.8px;
+    --t-h3-size: 28px;
+    --t-h3-lh: 33.6px;
+    --t-lg-size: 18px;
+    --t-lg-lh: 25.2px;
+    --t-md-size: 16px;
+    --t-md-lh: 22.4px;
+    --t-sm-size: 16px;
+    --t-sm-lh: 22.4px;
+    --t-xs-size: 13px;
+    --t-xs-lh: 19.5px;
+    --t-cta-size: 15px;
+    --t-cta-lh: 18px;
+    --t-h1-ls: -0.025em;
+    --t-h2-ls: -0.02em;
+    --t-h3-ls: -0.02em;
+    --t-lg-ls: 0em;
+    --t-md-ls: 0em;
+    --t-sm-ls: 0em;
+    --t-xs-ls: 0em;
+    --t-cta-ls: 0em;
+  }
+}
+@media (min-width: 769px) {
+  :root {
+    --t-h1-size: 48px;
+    --t-h1-lh: 52.8px;
+    --t-h2-size: 44px;
+    --t-h2-lh: 48.4px;
+    --t-h3-size: 36px;
+    --t-h3-lh: 40.3px;
+    --t-lg-size: 18px;
+    --t-lg-lh: 25.2px;
+    --t-md-size: 16px;
+    --t-md-lh: 22.4px;
+    --t-sm-size: 16px;
+    --t-sm-lh: 22.4px;
+    --t-xs-size: 13px;
+    --t-xs-lh: 19.5px;
+    --t-cta-size: 15px;
+    --t-cta-lh: 18px;
+    --t-h1-ls: -0.03em;
+    --t-h2-ls: -0.025em;
+    --t-h3-ls: -0.025em;
+    --t-lg-ls: 0em;
+    --t-md-ls: 0em;
+    --t-sm-ls: 0em;
+    --t-xs-ls: 0em;
+    --t-cta-ls: 0em;
+  }
+}
+@media (min-width: 1440px) {
+  :root {
+    --t-h1-size: 60px;
+    --t-h1-lh: 64.8px;
+    --t-h2-size: 55px;
+    --t-h2-lh: 56.1px;
+    --t-h3-size: 45px;
+    --t-h3-lh: 45px;
+    --t-lg-size: 23px;
+    --t-lg-lh: 32.2px;
+    --t-md-size: 20px;
+    --t-md-lh: 28px;
+    --t-sm-size: 20px;
+    --t-sm-lh: 28px;
+    --t-xs-size: 14px;
+    --t-xs-lh: 19.6px;
+    --t-cta-size: 16px;
+    --t-cta-lh: 19.2px;
+    --t-h1-ls: -0.03em;
+    --t-h2-ls: -0.03em;
+    --t-h3-ls: -0.03em;
+    --t-lg-ls: 0em;
+    --t-md-ls: 0em;
+    --t-sm-ls: 0em;
+    --t-xs-ls: 0em;
+    --t-cta-ls: 0em;
+  }
+}
+@media (min-width: 1920px) {
+  :root {
+    --t-h1-size: 72px;
+    --t-h1-lh: 77.8px;
+    --t-h2-size: 64px;
+    --t-h2-lh: 69.1px;
+    --t-h3-size: 50px;
+    --t-h3-lh: 55px;
+    --t-lg-size: 23px;
+    --t-lg-lh: 32.2px;
+    --t-md-size: 20px;
+    --t-md-lh: 28px;
+    --t-sm-size: 20px;
+    --t-sm-lh: 28px;
+    --t-xs-size: 14px;
+    --t-xs-lh: 21px;
+    --t-cta-size: 17px;
+    --t-cta-lh: 20.4px;
+    --t-h1-ls: -0.03em;
+    --t-h2-ls: -0.03em;
+    --t-h3-ls: -0.025em;
+    --t-lg-ls: 0em;
+    --t-md-ls: 0em;
+    --t-sm-ls: 0em;
+    --t-xs-ls: 0em;
+    --t-cta-ls: 0em;
+  }
+}
+@media (min-width: 2560px) {
+  :root {
+    --t-h1-size: 80px;
+    --t-h1-lh: 86.4px;
+    --t-h2-size: 72px;
+    --t-h2-lh: 77.8px;
+    --t-h3-size: 56px;
+    --t-h3-lh: 61.6px;
+    --t-lg-size: 23px;
+    --t-lg-lh: 32.2px;
+    --t-md-size: 20px;
+    --t-md-lh: 28px;
+    --t-sm-size: 20px;
+    --t-sm-lh: 28px;
+    --t-xs-size: 15px;
+    --t-xs-lh: 22.5px;
+    --t-cta-size: 18px;
+    --t-cta-lh: 21.6px;
+    --t-h1-ls: -0.03em;
+    --t-h2-ls: -0.03em;
+    --t-h3-ls: -0.025em;
+    --t-lg-ls: 0em;
+    --t-md-ls: 0em;
+    --t-sm-ls: 0em;
+    --t-xs-ls: 0em;
+    --t-cta-ls: 0em;
+  }
+}
+
+@layer components {
+  .t-h1 {
+    font-size: var(--t-h1-size);
+    line-height: var(--t-h1-lh);
+    letter-spacing: var(--t-h1-ls);
+  }
+  .t-h2 {
+    font-size: var(--t-h2-size);
+    line-height: var(--t-h2-lh);
+    letter-spacing: var(--t-h2-ls);
+  }
+  .t-h3 {
+    font-size: var(--t-h3-size);
+    line-height: var(--t-h3-lh);
+    letter-spacing: var(--t-h3-ls);
+  }
+  .t-body-lg {
+    font-size: var(--t-lg-size);
+    line-height: var(--t-lg-lh);
+    letter-spacing: var(--t-lg-ls);
+  }
+  .t-body {
+    font-size: var(--t-md-size);
+    line-height: var(--t-md-lh);
+    letter-spacing: var(--t-md-ls);
+  }
+  .t-body-sm {
+    font-size: var(--t-sm-size);
+    line-height: var(--t-sm-lh);
+    letter-spacing: var(--t-sm-ls);
+  }
+  .t-small {
+    font-size: var(--t-xs-size);
+    line-height: var(--t-xs-lh);
+    letter-spacing: var(--t-xs-ls);
+  }
+  .t-cta {
+    font-size: var(--t-cta-size);
+    line-height: var(--t-cta-lh);
+    letter-spacing: var(--t-cta-ls);
+  }
+}
+
+/* ── Case study type scale ─────────────────────────────────────────────
+   Laptop (769–1439px) is the reference; the other sizes follow it.
+   body = summary + meta table · index = left index · sub = section heading
+   desc = section text · quote = testimonial text · small = name, role, "Visit live website" */
+:root {
+  --cs-body: 16px;
+  --cs-index: 15px;
+  --cs-sub: 18px;
+  --cs-desc: 16px;
+  --cs-quote: 15px;
+  --cs-small: 13px;
+}
+@media (min-width: 576px) {
+  :root {
+    --cs-body: 16px;
+    --cs-index: 16px;
+    --cs-sub: 18px;
+    --cs-desc: 16px;
+    --cs-quote: 15px;
+    --cs-small: 13px;
+  }
+}
+@media (min-width: 769px) {
+  :root {
+    --cs-body: 16px;
+    --cs-index: 15px;
+    --cs-sub: 18px;
+    --cs-desc: 16px;
+    --cs-quote: 16px;
+    --cs-small: 14px;
+  }
+}
+@media (min-width: 1440px) {
+  :root {
+    --cs-body: 20px;
+    --cs-index: 19px;
+    --cs-sub: 23px;
+    --cs-desc: 20px;
+    --cs-quote: 17px;
+    --cs-small: 15px;
+  }
+}
+@media (min-width: 1920px) {
+  :root {
+    --cs-body: 20px;
+    --cs-index: 21px;
+    --cs-sub: 23px;
+    --cs-desc: 20px;
+    --cs-quote: 19px;
+    --cs-small: 16px;
+  }
+}
+@media (min-width: 2560px) {
+  :root {
+    --cs-body: 20px;
+    --cs-index: 23px;
+    --cs-sub: 23px;
+    --cs-desc: 20px;
+    --cs-quote: 21px;
+    --cs-small: 18px;
+  }
+}
+@layer components {
+  .cs-body { font-size: var(--cs-body); line-height: 1.4; }
+  .cs-index { font-size: var(--cs-index); line-height: 1.3; }
+  .cs-sub { font-size: var(--cs-sub); line-height: 1.4; }
+  .cs-desc { font-size: var(--cs-desc); line-height: 1.4; }
+  .cs-quote { font-size: var(--cs-quote); line-height: 1.4; }
+  .cs-small { font-size: var(--cs-small); line-height: 1.35; }
+}
+
+/* Letter-spacing by font weight (body + subheading text):
+   regular 0 · medium -0.01em · semibold/bold -0.02em */
+@layer components {
+  :is(.t-body, .t-body-sm, .t-body-lg, .cs-body, .cs-desc, .cs-sub).font-medium { letter-spacing: -0.01em; }
+  :is(.t-body, .t-body-sm, .t-body-lg, .cs-body, .cs-desc, .cs-sub):is(.font-semibold, .font-bold) { letter-spacing: -0.02em; }
+}
+
+/* Hero card fills the rest of the first screen (no grey gap underneath) at any
+   viewport size. --hero-top is measured in Hero.tsx; the fallback is only for
+   the first paint. 16px = the gap left under the card. */
+.hero-card {
+  min-height: calc(100svh - var(--hero-top, calc(96px + 10.6vw)) - 16px);
+}
+html {
+  background: var(--color-canvas);
+  scroll-padding-top: 64px; /* fallback for native hash jumps: clear the sticky navbar */
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip; /* full-bleed elements may extend past <main> */
+}
+
+/* Pointer cursor on everything clickable (Tailwind v4 resets buttons to default) */
+a[href],
+button:not(:disabled),
+[role="button"],
+[role="tab"],
+summary,
+select,
+label[for],
+input[type="submit"],
+input[type="checkbox"],
+input[type="radio"] {
+  cursor: pointer;
+}
+
+/* Hide scrollbar on the testimonials carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Clients logo marquee */
+.marquee {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Other case studies: drifts left -> right (track starts shifted left by half, slides back to 0) */
+.cases-marquee-track {
+  animation: cases-marquee 60s linear infinite;
+}
+.cases-marquee:hover .cases-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes cases-marquee {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cases-marquee-track {
+    animation: none;
+  }
+}
+
+/* "Available for projects" status dot: continuously glowing */
+.status-dot {
+  /* solid centre + transparent gap + outline ring, all #00AA25 */
+  display: inline-block;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  padding: 1px;
+  border: 1px solid #00AA25;
+  border-radius: 9999px;
+  background: #00AA25;
+  background-clip: content-box;
+  animation: status-glow 1.8s ease-in-out infinite;
+}
+@keyframes status-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 3px 0 rgba(0, 170, 37, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 6px 1px rgba(0, 170, 37, 0.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-dot {
+    animation: none;
+    box-shadow: 0 0 4px 0 rgba(0, 170, 37, 0.35);
+  }
+}
+
+/* "Now playing" equalizer bars in Footer: bouncing beats up and down in a loop */
+.eq-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: eq-beat 0.9s ease-in-out infinite;
+}
+.eq-bar--1 {
+  animation-duration: 0.85s;
+  animation-delay: -0.2s;
+}
+.eq-bar--2 {
+  animation-duration: 0.72s;
+  animation-delay: -0.55s;
+}
+.eq-bar--3 {
+  animation-duration: 0.96s;
+  animation-delay: -0.35s;
+}
+@keyframes eq-beat {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  25% {
+    transform: scaleY(0.95);
+  }
+  50% {
+    transform: scaleY(0.45);
+  }
+  75% {
+    transform: scaleY(0.8);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar {
+    animation: none;
+  }
+  .eq-bar--1 {
+    transform: scaleY(0.4);
+  }
+  .eq-bar--2 {
+    transform: scaleY(0.7);
+  }
+  .eq-bar--3 {
+    transform: scaleY(1);
+  }
+}
+
+
+/* Page-load intro (About hero): hidden until GSAP reveals it, so there is no flash of content */
+.intro-hide {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-hide {
+    opacity: 1;
+  }
+}
+
+/* Short desktop screens (1440px+): the Featured projects intro sentence is dropped while
+   the section is pinned, so the cards keep a decent size instead of shrinking.
+   Laptop (769–1439px) always shows it. */
+@media (min-width: 1440px) and (max-height: 820px) {
+  .projects-sub {
+    display: none;
+  }
+}
+
+/* Clients ("More than 15+ brands") section spacing, tablet and up. Mobile uses the Tailwind classes on the element.
+   576-1919: 112 (top) / 128 (bottom)   |   1920+: doubled 224 / 256 */
+@media (min-width: 576px) {
+  .clients-section { padding-top: 112px; padding-bottom: 128px; }
+}
+@media (min-width: 1920px) {
+  .clients-section { padding-top: 224px; padding-bottom: 256px; }
+}
+
+/* Services ("How i can help you"), large desktop (1920px+) only: cards nudged left, top/bottom space doubled (40px -> 80px) */
+@media (min-width: 1920px) {
+  .services-box {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    /* Cards column is wider (left edge stays where it was) and sits flush with the 30px box padding,
+       so the right gap equals the left gap of the heading. */
+    grid-template-columns: 1fr calc(clamp(460px, 42%, 800px) + clamp(32px, 7vw, 150px));
+  }
+}
+
+/* Custom viewfinder cursor (see components/CustomCursor.tsx): hide the native
+   cursor only once the component has mounted on a mouse device. */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+/* ---- "Coming Soon" badge on project cards ----
+   Fill #FFF 20% · 1px inside stroke (linear gradient) · radius 50 · padding 10px (right 14px) · font-size 14px.
+   On card hover a bright arc of the border revolves around the badge once. */
+@property --soon-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.soon-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 14px 10px 10px;
+  gap: 8px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  isolation: isolate;
+}
+.soon-badge__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.soon-badge__dot::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+/* 1px inside stroke: static linear gradient (::before) + revolving arc (::after) */
+.soon-badge::before,
+.soon-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.soon-badge::before {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.18) 50%, rgba(245, 245, 245, 0.75));
+}
+.soon-badge::after {
+  background: conic-gradient(from var(--soon-angle), rgba(255, 255, 255, 0.08) 0deg, rgba(255, 255, 255, 0.08) 200deg, #fff 360deg);
+  opacity: 0;
+}
+@media (hover: hover) {
+  /* plays ONE revolution each time the card is hovered, then fades out (no loop) */
+  .group:hover .soon-badge::after {
+    animation: soon-spin 1.4s cubic-bezier(0.65, 0, 0.35, 1) 1 both;
+  }
+}
+@keyframes soon-spin {
+  0%   { --soon-angle: 0deg;   opacity: 0; }
+  12%  { opacity: 1; }
+  82%  { opacity: 1; }
+  100% { --soon-angle: 360deg; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .soon-badge::after { animation: none; }
+}
