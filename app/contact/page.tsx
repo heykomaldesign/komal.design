@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Em } from "@/components/ui";
@@ -19,6 +19,7 @@ const TIMINGS = [
   "Later this year",
   "Just exploring",
 ];
+const GREETINGS = ["hello!", "hola!", "bonjour!", "नमस्ते!", "こんにちは!"];
 
 type FormStatus = "idle" | "submitting" | "sent" | "error";
 
@@ -54,6 +55,17 @@ export default function ContactPage() {
   const [timing, setTiming] = useState<string | null>(null);
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState<string>("");
+  const [greetingIndex, setGreetingIndex] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const interval = window.setInterval(() => {
+      setGreetingIndex((index) => (index + 1) % GREETINGS.length);
+    }, 2200);
+
+    return () => window.clearInterval(interval);
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -106,7 +118,9 @@ export default function ContactPage() {
           <h1 className="t-h1 font-medium">
             Want to <Em>discuss</Em> a new
             <br className="hidden tablet:block" /> project? Just say{" "}
-            <span className="text-accent">hello!</span>
+            <span key={greetingIndex} className="text-accent greeting-swap">
+              {GREETINGS[greetingIndex]}
+            </span>
           </h1>
           <p className="t-body-lg text-black/90 laptop:max-w-[640px]">
             Two things about your project and a rough budget

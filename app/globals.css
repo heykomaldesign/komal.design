@@ -494,6 +494,25 @@ input[type="radio"] {
   }
 }
 
+.greeting-swap {
+  display: inline-block;
+  animation: greeting-swap 0.35s ease-out both;
+}
+@keyframes greeting-swap {
+  from {
+    opacity: 0;
+    transform: translateY(0.2em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .greeting-swap {
+    animation: none;
+  }
+}
 
 /* Page-load intro (About hero): hidden until GSAP reveals it, so there is no flash of content */
 .intro-hide {
