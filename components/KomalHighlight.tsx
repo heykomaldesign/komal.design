@@ -64,7 +64,7 @@ export default function KomalHighlight() {
         aria-hidden="true"
         onPointerMove={onPointerMove}
         onPointerLeave={() => animateTo(100, false)}
-        className="absolute bottom-full -mb-[6px] -left-[20px] -right-[170px] h-[104px]"
+        className="absolute bottom-full -mb-[6px] -left-[20px] -right-[170px] h-[104px] max-tablet:right-[-20px]"
       />
       komal
       {/* Figma-style selection frame */}

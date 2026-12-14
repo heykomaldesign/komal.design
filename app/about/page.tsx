@@ -341,7 +341,7 @@ function LifeBehindTheWork() {
 
 export default function AboutPage() {
   return (
-    <main className="relative">
+    <main className="relative w-full max-w-full overflow-x-clip">
       <Navbar />
       <AboutHero />
       <PhotoStrip />
