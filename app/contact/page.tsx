@@ -60,11 +60,28 @@ export default function ContactPage() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const interval = window.setInterval(() => {
-      setGreetingIndex((index) => (index + 1) % GREETINGS.length);
-    }, 2200);
+    let pageLoaded = document.readyState === "complete";
+    let interval: number | undefined;
 
-    return () => window.clearInterval(interval);
+    const startRotation = () => {
+      if (interval !== undefined) window.clearInterval(interval);
+      interval = window.setInterval(() => {
+        setGreetingIndex((index) => (index + 1) % GREETINGS.length);
+      }, pageLoaded ? 2200 : 100);
+    };
+
+    const handleLoad = () => {
+      pageLoaded = true;
+      startRotation();
+    };
+
+    if (!pageLoaded) window.addEventListener("load", handleLoad, { once: true });
+    startRotation();
+
+    return () => {
+      if (interval !== undefined) window.clearInterval(interval);
+      window.removeEventListener("load", handleLoad);
+    };
   }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
