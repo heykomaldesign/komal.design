@@ -28,7 +28,7 @@ export default function WorkPage() {
             <ProjectCard
               key={p.title}
               project={p}
-              linked={false} // case studies not live yet: set to true (or remove) to re-enable links
+              linked={Boolean(p.externalUrl)}
               className="flex w-full flex-col"
               wrapTags
               smallDesc

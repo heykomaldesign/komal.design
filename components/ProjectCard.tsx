@@ -30,7 +30,7 @@ export default function ProjectCard({
   /** Pill shown on the image's top-left corner. false = no badge. */
   badge?: string | false;
 }) {
-  const { title, desc, tags } = project;
+  const { title, desc, tags, externalUrl } = project;
   const card = useRef<HTMLElement>(null);
   const img = useRef<HTMLDivElement>(null);
 
@@ -58,8 +58,17 @@ export default function ProjectCard({
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-black transition-[clip-path] duration-[700ms] ease-[cubic-bezier(0.65,0,0.35,1)] [clip-path:inset(var(--y)_0_calc(100%_-_var(--y))_0)] [@media(hover:hover)]:group-hover:[clip-path:inset(0_0_0_0)]"
       />
-      {/* whole card is the link to the case study */}
-      {linked && (
+      {/* whole card is the link to the live site or case study */}
+      {linked && externalUrl && (
+        <a
+          href={externalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${title} live website`}
+          className="absolute inset-0 z-10"
+        />
+      )}
+      {linked && !externalUrl && (
         <Link
           href={`/work/${project.slug}`}
           aria-label={`${title} case study`}

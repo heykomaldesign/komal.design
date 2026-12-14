@@ -5,6 +5,8 @@ export type Project = {
   slug: string;
   desc: string;
   tags: string[];
+  /** External live website URL. */
+  externalUrl?: string;
   /** Blurred backdrop (always shown). */
   bg: string;
   /** Tall full-page screenshot: sits inset by default and slides up on hover. */
@@ -27,6 +29,7 @@ const base: Omit<Project, "slug">[] = [
     title: "Mecnex",
     desc: "A fashion e-commerce website built around discovering new collections and everyday clothing essentials.",
     tags: ["Ecommerce - Clothing", "B2C"],
+    externalUrl: "https://mecnex.com/",
     bg: w("mecnex-bg.jpg"),
     shot: w("mecnex-shot.jpg"),
   },
@@ -41,6 +44,7 @@ const base: Omit<Project, "slug">[] = [
     title: "Navjyoti India Foundation",
     desc: "Redesigning the digital experience of Dr. Kiran Bedi's foundation, making its initiatives, programmes.",
     tags: ["NGO - Nonprofit"],
+    externalUrl: "https://navjyoti.org.in/",
     bg: w("navjyoti-bg.jpg"),
     shot: w("navjyoti-shot.jpg"),
   },
@@ -55,6 +59,7 @@ const base: Omit<Project, "slug">[] = [
     title: "Samiah",
     desc: "A real estate website presenting residential communities, townships,& institutional developments.",
     tags: ["Real Estate"],
+    externalUrl: "https://samiah-7e440a.webflow.io/",
     bg: w("samiah-bg.jpg"),
     shot: w("samiah-shot.jpg"),
   },
@@ -62,6 +67,7 @@ const base: Omit<Project, "slug">[] = [
     title: "Mimber Academy",
     desc: "An education website presenting a values-led approach to supporting schools, educators, and communities.",
     tags: ["Education"],
+    externalUrl: "https://mimber.co/",
     bg: w("mimber-bg.jpg"),
     shot: w("mimber-shot.jpg"),
   },
@@ -69,6 +75,7 @@ const base: Omit<Project, "slug">[] = [
     title: "Dateswala",
     desc: "It's about changing the concept and the way healthy eating is viewed.",
     tags: ["Food Industry", "B2C"],
+    externalUrl: "https://dateswala.com/",
     bg: w("dateswala-bg.jpg"),
     shot: w("dateswala-shot.jpg"),
   },
@@ -76,6 +83,7 @@ const base: Omit<Project, "slug">[] = [
     title: "Coralis",
     desc: "Explains how AI-supported tools bring classroom activities, learning progress & school-wide.",
     tags: ["Education"],
+    externalUrl: "https://coralis.ai/",
     bg: w("coralis-bg.jpg"),
     shot: w("coralis-shot.jpg"),
   },

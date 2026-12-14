@@ -178,7 +178,7 @@ export default function Projects() {
             <ProjectCard
               key={p.title}
               project={p}
-              linked={false} // case studies not live yet: set to true (or remove) to re-enable links
+              linked={Boolean(p.externalUrl)}
               className="w-[80vw] shrink-0 snap-start tablet:w-[44vw] laptop:w-[var(--card-w,30vw)]"
               sizes="(min-width: 769px) 32vw, (min-width: 576px) 44vw, 80vw"
             />

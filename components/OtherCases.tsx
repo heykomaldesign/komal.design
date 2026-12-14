@@ -41,7 +41,7 @@ export default function OtherCases({ projects }: { projects: Project[] }) {
           <ProjectCard
             key={`${r}-${p.slug}`}
             project={p}
-            linked={false} // case studies not live yet: set to true (or remove) to re-enable links
+            linked={Boolean(p.externalUrl)}
             className="flex w-[80vw] shrink-0 flex-col tablet:w-[38vw] tablet:max-laptop:rounded-[20px] laptop:w-[28vw] min-[1920px]:w-[22vw]"
             wrapTags
             sizes="(min-width: 769px) 28vw, (min-width: 576px) 38vw, 80vw"

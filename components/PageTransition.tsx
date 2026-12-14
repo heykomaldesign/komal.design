@@ -6,7 +6,7 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 const LABELS: Record<string, string> = {
   "/": "Home",
-  "/work": "Works",
+  "/work": "Work",
   "/about": "About",
   "/contact": "Contact",
 };

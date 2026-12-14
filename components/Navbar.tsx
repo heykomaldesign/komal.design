@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Pill } from "./ui";
 
 const links = [
-  { label: "Works", href: "/work" },
+  { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
