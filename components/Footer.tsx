@@ -126,7 +126,7 @@ export default function Footer({
             <div className="col-span-2 flex items-center gap-[18px] tablet:max-laptop:col-span-2 tablet:gap-[clamp(14px,1.1vw,26px)] laptop:col-span-1 laptop:pt-[clamp(32px,4.6vw,108px)]">
               <Image
                 src="/images/now-playing.jpg"
-                alt="Beauty and the beat cover art"
+                alt="Beauty And A Beat cover art"
                 width={98}
                 height={132}
                 className="h-[132px] w-[98px] shrink-0 object-cover tablet:h-[clamp(96px,8.9vw,208px)] tablet:w-[clamp(71px,6.6vw,154px)]"
@@ -140,7 +140,7 @@ export default function Footer({
                   </svg>
                   Now playing
                 </p>
-                <p className="mt-3 text-[18px] tablet:mt-[clamp(10px,1vw,24px)] tablet:text-[clamp(16px,1.25vw,29px)]">Beauty and the beat</p>
+                <p className="mt-3 text-[18px] tablet:mt-[clamp(10px,1vw,24px)] tablet:text-[clamp(16px,1.25vw,29px)]">Beauty And A Beat</p>
                 <p className="mt-1 text-[13px] tablet:text-[clamp(13px,0.95vw,22px)]">Justin bieber ft. Nicki Minaj</p>
               </div>
             </div>
